@@ -1,0 +1,6 @@
+{
+  "name": "Ayana Home Spa",
+  "description": "Layanan pijat dan spa panggilan 24 jam ke rumah, hotel, atau apartemen dengan terapis profesional untuk pria dan wanita. Pemesanan langsung melalui WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
