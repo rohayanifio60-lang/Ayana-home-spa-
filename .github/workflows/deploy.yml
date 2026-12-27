@@ -25,16 +25,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps --no-audit --no-fund
+          else
+            npm install --legacy-peer-deps --no-audit --no-fund
+          fi
+
+      - name: Type-check application
+        run: npx --no-install tsc --noEmit
 
       - name: Run unit tests
-        run: npx tsx --test src/utils/booking.test.ts
+        run: npx --no-install tsx --test src/utils/booking.test.ts
 
       - name: Build production bundle
         run: npm run build
+
+      - name: Prepare GitHub Pages output
+        run: |
+          if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
+          touch dist/.nojekyll
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

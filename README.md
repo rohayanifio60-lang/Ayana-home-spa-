@@ -45,13 +45,15 @@ Hasil build statis tersimpan di folder `dist/`.
 
 ## Deploy Otomatis ke GitHub Pages
 
-Repositori ini sudah dilengkapi file `.github/workflows/deploy.yml` yang otomatis membangun dan menerbitkan website setiap kali ada perubahan di branch `main`.
+Repositori ini sudah dilengkapi file `.github/workflows/deploy.yml` yang otomatis memeriksa tipe TypeScript, menjalankan unit test, membangun aplikasi, mempertahankan file `CNAME` (jika menggunakan custom domain), dan menerbitkan website setiap kali ada perubahan di branch `main`.
 
-Langkah aktivasi di GitHub:
-1. Unggah seluruh kode proyek ke repositori GitHub Anda (branch `main`).
+Langkah aktivasi di GitHub (penting agar tidak tampil halaman kosong):
+1. Unggah/sinkronkan seluruh perubahan proyek ke repositori GitHub Anda (branch `main`).
 2. Buka **Settings** → **Pages** di repositori GitHub.
-3. Pada bagian **Build and deployment → Source**, pilih **GitHub Actions**.
-4. Workflow **Deploy Ayana Home Spa to GitHub Pages** akan berjalan otomatis dan website langsung tayang.
+3. Pada bagian **Build and deployment → Source**, ubah dari *Deploy from a branch* menjadi **GitHub Actions**.
+4. Buka tab **Actions** dan pastikan workflow **Deploy Ayana Home Spa to GitHub Pages** berstatus hijau.
+
+> Catatan: Jika Anda sudah menambahkan file `CNAME` untuk custom domain di GitHub, workflow akan otomatis menyalinnya ke `dist/CNAME` saat build.
 
 ## Kontak Resmi
 
